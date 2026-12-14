@@ -28,6 +28,16 @@ A mod's tests are in its `tests/` folder, and run with
 
     claude plugin test mods/diff
 
+Typecheck every mod's hooks and tests with the same command CI runs, using
+TypeScript 5.9.x:
+
+    tsc -p mods/tsconfig.json
+
+The `claude-code` and `claude-code/testing` imports resolve to the checked-in
+declarations under `types/`; do not edit or regenerate them in this tree. They
+are generated from the engine, and the generator and its inputs are not part
+of this public checkout.
+
 A test gets the engine's own `$` and a plugin's `on`. Each call on `$` is one
 the engine makes, through every hook of the mod loaded as it ships. The hooks
 the test registers with `on` sit beneath the mod, where the rest of the world
